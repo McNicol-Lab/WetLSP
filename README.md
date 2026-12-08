@@ -9,7 +9,7 @@ The data were developed for, and first shared with, the McNicol ecoϕlab (UIC), 
 ## What's new in v1.0
 Compared with WetLSP v0.1 (`c50f58c`):
 - **Invalid-value screening.** Band values ≤ 0, non-finite EVI and EVI outside [-0.2, 1] are set to NA before despiking.
-- **Corrected spike test.** The MAD in `madTest` is now computed on the double difference, not on the EVI values. This bug is inherited from PLSP. `MADspikeThresh` goes from 2 to 4.
+- **MAD spike test (optional, off in v1.0).** The MAD in `madTest` was computed on the EVI values rather than on the double difference, a bug inherited from PLSP that left the test effectively disabled. A corrected test is implemented as an option (`madTestMode`: `"off"`, `"negative"`, `"both"`), but it is **off** in v1.0 for all sites: the corrected two-sided test removed about 25% of Tellabs observations. Despiking in v1.0 is PLSP's `majaTest`/`eTest` checks plus the second-spline dip filter below.
 - **Second-spline dip filter** (`SecondSplineQC`). Removes short dips that return to baseline, while keeping real sustained drops such as mowing, flooding or fire.
 - **Season-aware dormant floor.** Low values are raised to the dormant floor only outside the growing season; inside it they become NA.
 - **Upper-envelope spline weighting.** Points below the fitted curve are down-weighted and the spline is refit.
